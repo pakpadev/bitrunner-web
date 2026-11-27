@@ -92,10 +92,122 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script src="https://www.youtube.com/game_api/v1">// Load YT Game API code</script>
-<script src="YTGameSDK.js"></script>
+
+
 <style>#status-progress { display: none !important; }</style>
-	</head>
+	<style>
+body {
+	background-color: #eef3f8;
+}
+
+#status {
+	visibility: visible;
+	background: radial-gradient(ellipse at 50% 40%, #fff, #eef3f8 78%);
+}
+
+#status[data-mode="notice"] .boot-loading {
+	display: none;
+}
+
+.boot-loading {
+	--ink: #14203a;
+	--accent: #1fb6de;
+	color: var(--ink);
+	font-family: "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+}
+
+.boot-loading__dial {
+	position: absolute;
+	inset: 32.4% auto auto 50%;
+	width: min(72vw, 40vh);
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+	display: grid;
+	place-items: center;
+}
+
+.boot-loading__rings,
+.boot-loading__rings::before,
+.boot-loading__rings::after,
+.boot-loading__arc {
+	position: absolute;
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+
+.boot-loading__rings {
+	inset: 0;
+	border: 1px solid rgb(20 32 58 / 10%);
+}
+
+.boot-loading__rings::before {
+	content: "";
+	inset: 14%;
+	border: 1px solid rgb(20 32 58 / 6%);
+}
+
+.boot-loading__rings::after {
+	content: "";
+	inset: -8%;
+	border: 1px dotted rgb(20 32 58 / 16%);
+}
+
+.boot-loading__arc {
+	inset: -1px;
+	border: 2px solid transparent;
+	border-top-color: var(--accent);
+	transform: rotate(45deg);
+}
+
+.boot-loading__dial::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 7px;
+	height: 7px;
+	transform: translate(-50%, -50%) rotate(45deg);
+	background: var(--accent);
+}
+
+.boot-loading__title {
+	position: relative;
+	display: grid;
+	gap: 8px;
+	justify-items: center;
+	font-size: clamp(20px, min(7.7vw, 4.2vh), 34px);
+	letter-spacing: .1em;
+}
+
+.boot-loading__caption {
+	color: #08779c;
+	font-size: .42em;
+	letter-spacing: .18em;
+}
+
+.boot-loading__message {
+	position: absolute;
+	top: 65%;
+	left: 50%;
+	margin: 0;
+	transform: translate(-50%, -50%);
+	color: #46526e;
+	font-size: clamp(12px, 1.6vh, 16px);
+	white-space: nowrap;
+}
+
+.boot-loading__title strong[lang="en"],
+#status[data-language="ja"] .boot-loading__message [lang="en"],
+#status[data-language="en"] .boot-loading [lang="ja"],
+#status[data-language="en"] .boot-loading__caption {
+	display: none;
+}
+
+#status[data-language="en"] .boot-loading__title strong[lang="en"] {
+	display: block;
+}
+</style>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -106,12 +218,31 @@ body {
 		</noscript>
 
 		<div id="status">
+<div class="boot-loading" role="status">
+	<div class="boot-loading__dial">
+		<div class="boot-loading__rings" aria-hidden="true">
+			<span class="boot-loading__arc"></span>
+		</div>
+		<div class="boot-loading__title">
+			<span class="boot-loading__caption" lang="en">BITRUNNER</span>
+			<strong lang="ja">ビットランナー</strong>
+			<strong lang="en">Bitrunner</strong>
+		</div>
+	</div>
+	<p class="boot-loading__message">
+		<span lang="ja">読み込み中...</span>
+		<span lang="en">Loading...</span>
+	</p>
+</div>
+
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script src="https://www.youtube.com/game_api/v1">// Load YT Game API code</script>
+<script src="YTGameSDK.js"></script>
+<script src="index.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1836584,"index.wasm":28217104},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
@@ -137,7 +268,7 @@ const engine = new Engine(GODOT_CONFIG);
 		statusOverlay.style.visibility = 'visible';
 		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+		statusOverlay.dataset.mode = mode; statusMode = mode;
 	}
 
 	function setStatusNotice(text) {
@@ -201,7 +332,10 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		window.YTGameSDK_Godot.prepareLanguage().then((locale) => engine.startGame({ locale,
+		window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
+			const language = locale ?? navigator.language;
+			statusOverlay.dataset.language = /^ja(?:-|$)/i.test(language) ? 'ja' : 'en';
+			return engine.startGame({ locale,
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -211,8 +345,8 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		})).then(() => {
-			setStatusMode('hidden');
+		}); }).then(() => {
+			requestAnimationFrame(() => requestAnimationFrame(() => setStatusMode('hidden')));
 		}, displayFailureNotice);
 	}
 }());
