@@ -255,7 +255,7 @@ body {
 <script src="YTGameSDK.js"></script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1845284,"index.wasm":28216770},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1974196,"index.wasm":28216770},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -346,7 +346,7 @@ const engine = new Engine(GODOT_CONFIG);
 		window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
 			const language = locale ?? navigator.language;
 			statusOverlay.dataset.language = /^ja(?:-|$)/i.test(language) ? 'ja' : 'en';
-			const match = /^(10|[1-9])$/.exec(new URLSearchParams(window.location.search).get('stage') || '');
+			const match = /^(1[0-5]|[1-9])$/.exec(new URLSearchParams(window.location.search).get('stage') || '');
             const stage = match ? match[1] : '1';
             return engine.startGame({ locale, args: ['--', '--fixed-stage=' + stage, ...(typeof window.stageOneFrame === 'function' ? ['--stage-one-qa'] : [])],
 			'onProgress': function (current, total) {
