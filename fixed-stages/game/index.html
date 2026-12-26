@@ -243,12 +243,12 @@ body {
 		</div>
 
 		
-<script src="YTGameSDK.js"></script>
-<script src="index.js"></script>
+<script src="sdk-bridge-b6f59d7774e1.js"></script>
+<script src="loader-9ce6c9a2a850.js"></script>
 		<script>
 window.BITRUNNER_OUTFIT_PACK_DIR = "../../packs/milena-50e90b75b683/";
 window.BITRUNNER_PACK_PATHS = {"bgm_run.pck":"../../packs/bgm_run.pck"};
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"game-2d045236bef8.pck":2895156,"index.wasm":28216770},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"game-2d045236bef8.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":28216770,"game-509891895aef.pck":2895348},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"game-509891895aef.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -336,7 +336,11 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
+		// SDK requests and the engine download can proceed at the same time.
+window.YTGameSDK_Godot.prepareSave();
+const wasmPath = GODOT_CONFIG.executable + '.wasm';
+Engine.load(GODOT_CONFIG.executable, GODOT_CONFIG.fileSizes[wasmPath]);
+window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
 			const language = locale ?? navigator.language;
 			statusOverlay.dataset.language = /^ja(?:-|$)/i.test(language) ? 'ja' : 'en';
 			const stages = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"];
