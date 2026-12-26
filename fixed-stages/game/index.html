@@ -210,7 +210,7 @@ body {
 }
 </style>
 <meta name="robots" content="noindex">
-<meta name="bitrunner-source-commit" content="9f3df9b2c2ba4d28329a0dfda39d500d590e4fa6">
+<meta name="bitrunner-source-commit" content="e74b4ffc21183b41e9f983f0203ec15eb136103b">
 </head>
 	<body>
 		<canvas id="canvas">
@@ -237,18 +237,18 @@ body {
 	</p>
 </div>
 
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		
-<script src="../../YTGameSDK.js"></script>
-<script src="../../loader-bca6246eb949.js"></script>
+<script src="YTGameSDK.js"></script>
+<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"../../engine-57e351e5e3ae","experimentalVK":false,"fileSizes":{"../../engine-57e351e5e3ae.wasm":28216770,"../../game-77f191750015.pck":2876084},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"../../game-77f191750015.pck"};
 window.BITRUNNER_OUTFIT_PACK_DIR = "../../packs/milena-50e90b75b683/";
 window.BITRUNNER_PACK_PATHS = {"bgm_run.pck":"../../packs/bgm_run.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"game-20c0b1c9080e.pck":2891972,"index.wasm":28216770},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"game-20c0b1c9080e.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -339,9 +339,20 @@ const engine = new Engine(GODOT_CONFIG);
 		window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
 			const language = locale ?? navigator.language;
 			statusOverlay.dataset.language = /^ja(?:-|$)/i.test(language) ? 'ja' : 'en';
-			const match = /^(1[0-5]|[1-9])$/.exec(new URLSearchParams(window.location.search).get('stage') || '');
-            const stage = match ? match[1] : '1';
-            return engine.startGame({ locale, args: ['--', ...(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ['--reduced-reaction-motion'] : []), '--fixed-stage=' + stage, ...(typeof window.stageOneFrame === 'function' ? ['--stage-one-qa'] : [])],
+			const stages = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"];
+            const params = new URLSearchParams(window.location.search);
+            const requested = params.get('stage');
+            const stage = stages.includes(requested) ? requested : stages[0];
+            const mode = params.get('mode');
+            const sequence = true && mode === 'sequence';
+            return fetch('packs/course-preview-ccddf314ec73.json').then(response => {
+                if (!response.ok) throw new Error('Benchmark courses could not be loaded');
+                return response.json();
+            }).then(courses => {
+                const course = courses.find(course => String(course.id) === stage);
+                if (!course) throw new Error('Benchmark stage ' + stage + ' is missing');
+                const practice = true && mode === 'wall' && course.wall_runs?.length;
+                return engine.startGame({ locale, args: ['--', ...(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ['--reduced-reaction-motion'] : []), '--course-preview', '--benchmark-stage=' + stage, '--benchmark-layout=' + JSON.stringify(course), ...(practice ? ['--wall-run-practice'] : []), ...(sequence ? ['--course-sequence'] : []), ...(typeof window.stageOneFrame === 'function' ? ['--stage-one-qa'] : [])],
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -351,7 +362,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}); }).then(() => {
+		}); }); }).then(() => {
 			requestAnimationFrame(() => requestAnimationFrame(() => setStatusMode('hidden')));
 		}, displayFailureNotice);
 	}
