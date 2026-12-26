@@ -210,7 +210,7 @@ body {
 }
 </style>
 <meta name="robots" content="noindex">
-<meta name="bitrunner-source-commit" content="27f603b92772c91796ce26007c112a4307a3cd66">
+<meta name="bitrunner-source-commit" content="457893e0ab368685f0cef9f76dda49be492f68bc">
 </head>
 	<body>
 		<canvas id="canvas">
@@ -246,7 +246,7 @@ body {
 <script src="../../YTGameSDK.js"></script>
 <script src="../../loader-bca6246eb949.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"../../engine-57e351e5e3ae","experimentalVK":false,"fileSizes":{"../../engine-57e351e5e3ae.wasm":28216770,"../../game-32681d560bd9.pck":2850692},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"../../game-32681d560bd9.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"../../engine-57e351e5e3ae","experimentalVK":false,"fileSizes":{"../../game-15d83538c0b5.pck":2860240,"../../engine-57e351e5e3ae.wasm":28216770},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"../../game-15d83538c0b5.pck"};
 window.BITRUNNER_OUTFIT_PACK_DIR = "../../packs/milena-50e90b75b683/";
 window.BITRUNNER_PACK_PATHS = {"bgm_run.pck":"../../packs/bgm_run.pck"};
 const GODOT_THREADS_ENABLED = false;
@@ -341,7 +341,7 @@ const engine = new Engine(GODOT_CONFIG);
 			statusOverlay.dataset.language = /^ja(?:-|$)/i.test(language) ? 'ja' : 'en';
 			const match = /^(1[0-5]|[1-9])$/.exec(new URLSearchParams(window.location.search).get('stage') || '');
             const stage = match ? match[1] : '1';
-            return engine.startGame({ locale, args: ['--', '--fixed-stage=' + stage, ...(typeof window.stageOneFrame === 'function' ? ['--stage-one-qa'] : [])],
+            return engine.startGame({ locale, args: ['--', ...(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ['--reduced-reaction-motion'] : []), '--fixed-stage=' + stage, ...(typeof window.stageOneFrame === 'function' ? ['--stage-one-qa'] : [])],
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
