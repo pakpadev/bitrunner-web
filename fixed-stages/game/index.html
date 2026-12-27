@@ -349,7 +349,7 @@ window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
             const stage = stages.includes(requested) ? requested : stages[0];
             const mode = params.get('mode');
             const sequence = true && mode === 'sequence';
-            return fetch('packs/course-preview-ccddf314ec73.json').then(response => {
+            return fetch('packs/course-preview-b82e4f2625f2.json').then(response => {
                 if (!response.ok) throw new Error('Benchmark courses could not be loaded');
                 return response.json();
             }).then(courses => {
