@@ -210,7 +210,7 @@ body {
 }
 </style>
 <meta name="robots" content="noindex">
-<meta name="bitrunner-source-commit" content="416358c71371201ae4a25e38bd8c284f183e6d02">
+<meta name="bitrunner-source-commit" content="559cfe5d024e155113d8bf876267b5a273d88687">
 </head>
 	<body>
 		<canvas id="canvas">
@@ -248,7 +248,7 @@ body {
 		<script>
 window.BITRUNNER_OUTFIT_PACK_DIR = "../../packs/milena-18c1a437cf21/";
 window.BITRUNNER_PACK_PATHS = {"bgm_run.pck":"../../packs/bgm_run.pck"};
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":28216770,"game-44c9f9d54907.pck":2920364},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"game-44c9f9d54907.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":28216770,"game-f8c7ea3869d3.pck":2921212},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"game-f8c7ea3869d3.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -349,7 +349,7 @@ window.YTGameSDK_Godot.prepareLanguage().then((locale) => {
             const stage = stages.includes(requested) ? requested : stages[0];
             const mode = params.get('mode');
             const sequence = true && mode === 'sequence';
-            return fetch('packs/course-preview-b82e4f2625f2.json').then(response => {
+            return fetch('packs/course-preview-e494b4ef6712.json').then(response => {
                 if (!response.ok) throw new Error('Benchmark courses could not be loaded');
                 return response.json();
             }).then(courses => {
